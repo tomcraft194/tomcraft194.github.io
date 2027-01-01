@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>tomcraft194 — Projects &amp; Links</title>
-  <meta name="description" content="Espresso modding, CAD &amp; 3D printing projects by Tomcraft194 — GaggiMate Profitec GO 1.0 guide, Fluid-o-Tech FG209 build, MyBrewFolio &amp; Printables." />
+  <meta name="description" content="Precision Mechanic &amp; Mechanical Engineering Student — GaggiMate Profitec GO 1.0 guide, Fluid-o-Tech FG209 mod, MyBrewFolio &amp; Printables." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -310,6 +310,142 @@
       color: var(--muted);
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .qr-modal.open {
+      display: flex;
+    }
+
+    .qr-dialog {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-bar);
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .qr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .qr-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .qr-close:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .qr-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .qr-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .qr-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .qr-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .qr-box {
+      margin: 16px auto 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px;
+      width: fit-content;
+    }
+
+    .qr-svg {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+
+    .qr-url {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .qr-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .qr-act-btn {
+      flex: 1;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 3px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .qr-act-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+    }
+
     @media (max-width: 440px) {
       .profile { align-items: flex-start; gap: 14px; }
       .avatar { width: 82px; height: 82px; }
@@ -322,9 +458,12 @@
   <main class="wrap">
     <div class="topbar">
       <span class="loc">BERLIN · DE</span>
-      <div class="theme-switcher" role="group" aria-label="Color style">
-        <button class="theme-btn active" data-set-theme="light">LIGHT</button>
-        <button class="theme-btn" data-set-theme="coffee">COFFEE</button>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="openQrBtn" type="button" aria-haspopup="dialog" aria-controls="qrModal">QR</button>
+        <div class="theme-switcher" role="group" aria-label="Color style">
+          <button class="theme-btn active" data-set-theme="light">LIGHT</button>
+          <button class="theme-btn" data-set-theme="coffee">COFFEE</button>
+        </div>
       </div>
     </div>
 
@@ -332,8 +471,7 @@
       <img class="avatar" src="avatar.jpg" alt="Tomcraft194 coffee bar" />
       <div class="profile-info">
         <h1 class="handle">tomcraft194</h1>
-        <p class="tagline">Espresso Modding, CAD &amp; 3D Printing</p>
-        <p class="spec-line">Profitec GO 1.0 × GaggiMate Pro · Mech. Eng.</p>
+        <p class="tagline">Precision Mechanic · Mechanical Engineering Student</p>
       </div>
     </header>
 
@@ -345,8 +483,8 @@
       <a class="card" href="https://docs.gaggimate.eu/docs/community-profitec-go/" target="_blank" rel="noopener">
         <img class="thumb-sq" src="profitec-guide.jpg" alt="Profitec GO 1.0 goes GaggiMate" />
         <div class="card-body">
-          <span class="card-title">Profitec GO 1.0 × GaggiMate Pro</span>
-          <p class="card-desc">Community installation guide, schematic (Rev 1.1 PCB) &amp; tested PID / flow tuning values.</p>
+          <span class="card-title">Profitec GO 1.0 × GaggiMate</span>
+          <p class="card-desc">Community Installation Guide · Stock Profitec GO</p>
           <div class="card-url">docs.gaggimate.eu/docs/community-profitec-go</div>
         </div>
         <span class="arrow">↗</span>
@@ -356,7 +494,7 @@
         <img class="thumb-sq" src="profitec-fluidotech.jpg" alt="Profitec GO 1.0 x GaggiMate x Fluid-o-Tech FG209 Build" />
         <div class="card-body">
           <span class="card-title">Profitec GO 1.0 × GaggiMate × Fluid-o-Tech</span>
-          <p class="card-desc">FG209 Gear Pump mod — custom hydraulics, control wiring &amp; build thread. Full installation guide coming soon.</p>
+          <p class="card-desc">FG209 Gear Pump Mod · Full installation guide coming soon.</p>
           <div class="card-url">discord.com · GaggiMate #hardware-builds</div>
         </div>
         <span class="arrow">↗</span>
@@ -381,7 +519,7 @@
         </div>
         <div class="card-body">
           <span class="card-title">MyBrewFolio — Espresso Profiles</span>
-          <p class="card-desc">Slayer Style, Blooming Espresso, Dark Chocolate Lever, Decaf Allstar &amp; more.</p>
+          <p class="card-desc">Download my GaggiMate brew profiles.</p>
           <div class="card-url">mybrewfolio.com/profiles?q=tomcraft194</div>
         </div>
         <span class="arrow">↗</span>
@@ -397,7 +535,7 @@
         </div>
         <div class="card-body">
           <span class="card-title">Printables — 3D Models</span>
-          <p class="card-desc">Bookoo Themis mounts, Fluid-o-Tech FG200 parts &amp; Profitec GO accessories.</p>
+          <p class="card-desc">3D models, STL &amp; STEP files.</p>
           <div class="card-url">printables.com/@tomcraft194_930658</div>
         </div>
         <span class="arrow">↗</span>
@@ -425,6 +563,28 @@
     </footer>
   </main>
 
+  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-dialog">
+      <div class="qr-head">
+        <span>DIGITAL CARD · BERLIN</span>
+        <button class="qr-close" id="closeQrBtn" type="button" aria-label="Close QR dialog">CLOSE ×</button>
+      </div>
+      <div class="qr-id">
+        <img class="qr-avatar" src="avatar.jpg" alt="tomcraft194" />
+        <div>
+          <div class="qr-name" id="qrTitle">tomcraft194</div>
+          <div class="qr-sub">Precision Mechanic · Mech. Eng. Student</div>
+        </div>
+      </div>
+      <div class="qr-box"><svg id="qrSvg" xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 37 37" shape-rendering="crispEdges" class="qr-svg" role="img" aria-label="QR Code for https://tomcraft194.github.io/links"><rect x="-3" y="-3" width="37" height="37" fill="#ffffff"/><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM3 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1z" fill="#111111"/></svg></div>
+      <div class="qr-url">tomcraft194.github.io/links</div>
+      <div class="qr-actions">
+        <button class="qr-act-btn" id="copyUrlBtn" type="button">Copy URL</button>
+        <button class="qr-act-btn" id="saveQrBtn" type="button">Save QR</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const root = document.documentElement;
     const buttons = document.querySelectorAll("[data-set-theme]");
@@ -449,6 +609,50 @@
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    const openQrBtn = document.getElementById("openQrBtn");
+    const closeQrBtn = document.getElementById("closeQrBtn");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const saveQrBtn = document.getElementById("saveQrBtn");
+    const qrUrl = "https://tomcraft194.github.io/links";
+
+    function setQrOpen(open) {
+      qrModal.classList.toggle("open", open);
+    }
+
+    openQrBtn.addEventListener("click", () => setQrOpen(true));
+    closeQrBtn.addEventListener("click", () => setQrOpen(false));
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) setQrOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && qrModal.classList.contains("open")) setQrOpen(false);
+    });
+    if (location.hash === "#qr") setQrOpen(true);
+
+    copyUrlBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(qrUrl);
+        copyUrlBtn.textContent = "Copied ✓";
+        setTimeout(() => { copyUrlBtn.textContent = "Copy URL"; }, 1800);
+      } catch (_) {}
+    });
+
+    saveQrBtn.addEventListener("click", () => {
+      const svgEl = document.getElementById("qrSvg").cloneNode(true);
+      svgEl.setAttribute("width", "1024");
+      svgEl.setAttribute("height", "1024");
+      const blob = new Blob([svgEl.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tomcraft194-qr.svg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     });
   </script>
 </body>
